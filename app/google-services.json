@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "663846749018",
+    "project_id": "recipes-team10",
+    "storage_bucket": "recipes-team10.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:663846749018:android:08c0b2f383de0d5d1be963",
+        "android_client_info": {
+          "package_name": "com.team10.recipes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3_0B_2fSxiFAzL3AF61_70v2Zblr2lpE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

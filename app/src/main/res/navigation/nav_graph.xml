@@ -16,7 +16,16 @@
     <fragment
         android:id="@+id/mapFragment"
         android:name="com.team10.recipes.ui.map.MapFragment" />
+
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.team10.recipes.ui.profile.ProfileFragment" />
+        android:name="com.team10.recipes.ui.profile.ProfileFragment">
+        <action
+            android:id="@+id/action_profile_to_change_password"
+            app:destination="@id/changePasswordFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/changePasswordFragment"
+        android:name="com.team10.recipes.ui.auth.ChangePasswordFragment" />
 </navigation>

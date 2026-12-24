@@ -31,4 +31,11 @@
     <string name="err_user_not_found">User account not found.</string>
     <string name="err_unknown">Something went wrong. Please try again.</string>
 
+    <string name="change_password_title">Change password</string>
+    <string name="hint_current_password">Current password</string>
+    <string name="hint_new_password">New password</string>
+    <string name="hint_confirm_new_password">Confirm new password</string>
+    <string name="btn_change_password">Change password</string>
+    <string name="password_changed">Password changed.</string>
+
 </resources>

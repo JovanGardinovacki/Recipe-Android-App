@@ -97,6 +97,7 @@ public class RecipeViewModel extends ViewModel {
     }
 
     public void loadUserRecipes(String userId) {
+        userRecipes.setValue(null);
         loading.setValue(true);
         repository.getRecipesByAuthor(userId, new RecipeRepository.Callback<List<Recipe>>() {
             @Override

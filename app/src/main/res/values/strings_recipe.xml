@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipe_by_author">by %s</string>
+    <string name="recipe_meta">%1$d servings · %2$d min</string>
+    <string name="recipe_meta_no_time">%1$d servings</string>
+    <string name="recipe_origin">Origin: %s</string>
+    <string name="recipe_story_title">Story</string>
+    <string name="recipe_ingredients_title">Ingredients</string>
+    <string name="recipe_steps_title">Steps</string>
+    <string name="recipe_rating">★ %1$.1f (%2$d)</string>
+    <string name="duration_minutes">%d min</string>
+
+    <string name="profile_recipes_title">Recipes</string>
+    <string name="profile_no_recipes">No recipes yet.</string>
+
+    <string name="btn_delete_recipe">Delete recipe</string>
+    <string name="dialog_delete_title">Delete recipe?</string>
+    <string name="dialog_delete_message">This cannot be undone.</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="recipe_deleted">Recipe deleted.</string>
+    <string name="err_recipe_not_found">Recipe not found.</string>
+
+    <string name="unit_gram">g</string>
+    <string name="unit_kilogram">kg</string>
+    <string name="unit_milliliter">ml</string>
+    <string name="unit_liter">l</string>
+    <string name="unit_piece">pcs</string>
+    <string name="unit_tablespoon">tbsp</string>
+    <string name="unit_teaspoon">tsp</string>
+    <string name="unit_pinch">pinch</string>
+
+    <string name="prep_boiling">Boiling</string>
+    <string name="prep_baking">Baking</string>
+    <string name="prep_frying">Frying</string>
+    <string name="prep_stewing">Stewing</string>
+    <string name="prep_grilling">Grilling</string>
+    <string name="prep_breading">Breading</string>
+    <string name="prep_steaming">Steaming</string>
+    <string name="prep_no_heat">No heat treatment</string>
+    <string name="prep_other">Other</string>
+</resources>

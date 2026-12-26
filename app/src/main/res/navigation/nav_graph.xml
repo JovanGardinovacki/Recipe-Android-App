@@ -31,6 +31,9 @@
         <action
             android:id="@+id/action_profile_to_change_password"
             app:destination="@id/changePasswordFragment" />
+        <action
+            android:id="@+id/action_profile_to_recipe_detail"
+            app:destination="@id/recipeDetailFragment" />
     </fragment>
 
     <fragment
@@ -40,4 +43,15 @@
     <fragment
         android:id="@+id/changePasswordFragment"
         android:name="com.team10.recipes.ui.auth.ChangePasswordFragment" />
+
+    <fragment
+        android:id="@+id/recipeDetailFragment"
+        android:name="com.team10.recipes.ui.recipe.RecipeDetailFragment">
+        <argument
+            android:name="recipeId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_recipe_detail_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
 </navigation>

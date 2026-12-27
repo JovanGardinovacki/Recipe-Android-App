@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_empty">No favorite recipes yet.</string>
+    <string name="btn_add_favorite">Add to favorites</string>
+    <string name="btn_remove_favorite">Remove from favorites</string>
+    <string name="btn_open_favorites">My favorites</string>
+</resources>

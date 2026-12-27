@@ -6,6 +6,8 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.google.android.material.button.MaterialButton;
+import com.team10.recipes.viewmodel.FavoritesViewModel;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -91,6 +93,31 @@ public class RecipeDetailFragment extends Fragment {
                         AuthErrors.getMessage(requireContext(), code), Toast.LENGTH_LONG).show();
             }
         });
+
+        FavoritesViewModel favoritesViewModel =
+                new ViewModelProvider(requireActivity()).get(FavoritesViewModel.class);
+        MaterialButton btnFavorite = view.findViewById(R.id.btn_favorite);
+
+        btnFavorite.setOnClickListener(v -> favoritesViewModel.toggleFavorite(recipeId));
+
+// Button stays disabled until the favorite state is known
+        favoritesViewModel.getIsFavorite().observe(getViewLifecycleOwner(), favorite -> {
+            btnFavorite.setEnabled(favorite != null);
+            boolean isFavorite = Boolean.TRUE.equals(favorite);
+            btnFavorite.setText(isFavorite ? R.string.btn_remove_favorite : R.string.btn_add_favorite);
+            btnFavorite.setIconResource(isFavorite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border);
+        });
+
+        favoritesViewModel.getError().observe(getViewLifecycleOwner(), code -> {
+            if (code == null) {
+                return;
+            }
+            Toast.makeText(requireContext(),
+                    AuthErrors.getMessage(requireContext(), code), Toast.LENGTH_LONG).show();
+            favoritesViewModel.consumeError();
+        });
+
+        favoritesViewModel.loadFavoriteState(recipeId);
 
         viewModel.loadRecipe(recipeId);
     }

@@ -34,6 +34,9 @@
         <action
             android:id="@+id/action_profile_to_recipe_detail"
             app:destination="@id/recipeDetailFragment" />
+        <action
+            android:id="@+id/action_profile_to_favorites"
+            app:destination="@id/favoritesFragment" />
     </fragment>
 
     <fragment
@@ -43,6 +46,14 @@
     <fragment
         android:id="@+id/changePasswordFragment"
         android:name="com.team10.recipes.ui.auth.ChangePasswordFragment" />
+
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.team10.recipes.ui.profile.FavoritesFragment">
+        <action
+            android:id="@+id/action_favorites_to_recipe_detail"
+            app:destination="@id/recipeDetailFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/recipeDetailFragment"

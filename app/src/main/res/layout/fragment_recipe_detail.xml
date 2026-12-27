@@ -59,6 +59,16 @@
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_favorite"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:enabled="false"
+                android:text="@string/btn_add_favorite"
+                app:icon="@drawable/ic_favorite_border" />
+
             <TextView
                 android:id="@+id/tv_story_title"
                 android:layout_width="match_parent"

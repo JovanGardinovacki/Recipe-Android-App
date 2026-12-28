@@ -56,6 +56,10 @@ public class ProfileFragment extends Fragment {
                 NavHostFragment.findNavController(this)
                         .navigate(R.id.action_profile_to_edit_profile));
 
+        view.findViewById(R.id.btn_open_favorites).setOnClickListener(v ->
+                NavHostFragment.findNavController(this)
+                        .navigate(R.id.action_profile_to_favorites));
+
         view.findViewById(R.id.btn_change_password).setOnClickListener(v ->
                 NavHostFragment.findNavController(this)
                         .navigate(R.id.action_profile_to_change_password));

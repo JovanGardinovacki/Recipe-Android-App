@@ -15,9 +15,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.team10.recipes.R;
-import com.team10.recipes.data.model.ShoppingList;
 import com.team10.recipes.ui.auth.AuthErrors;
 import com.team10.recipes.viewmodel.ShoppingListsViewModel;
+import com.team10.recipes.worker.ShoppingReminderWorker;
 
 // "Lists" tab: active shopping lists (11)
 public class ShoppingListsFragment extends Fragment {
@@ -53,12 +53,16 @@ public class ShoppingListsFragment extends Fragment {
             tvEmpty.setVisibility(lists.isEmpty() ? View.VISIBLE : View.GONE);
         });
 
-        // A new list opens right away, so the user can add items
-        viewModel.getCreatedListId().observe(getViewLifecycleOwner(), id -> {
-            if (id != null) {
-                viewModel.consumeCreatedListId();
-                openList(id);
+        // A new list: schedule its reminder and open it, so the user can add items
+        viewModel.getCreatedList().observe(getViewLifecycleOwner(), list -> {
+            if (list == null || list.getId() == null) {
+                return;
             }
+            viewModel.consumeCreatedList();
+            if (list.getPlannedAt() != null) {
+                ShoppingReminderWorker.schedule(requireContext(), list.getId(), list.getPlannedAt());
+            }
+            openList(list.getId());
         });
 
         viewModel.getError().observe(getViewLifecycleOwner(), code -> {

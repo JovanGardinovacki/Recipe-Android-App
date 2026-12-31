@@ -18,8 +18,8 @@ public class ShoppingListsViewModel extends ViewModel {
 
     private final MutableLiveData<List<ShoppingList>> activeLists = new MutableLiveData<>();
     private final MutableLiveData<String> error = new MutableLiveData<>();
-    // Id of a list that was just created, so the screen can open it
-    private final MutableLiveData<String> createdListId = new MutableLiveData<>();
+    // A list that was just created, so the screen can schedule its reminder and open it
+    private final MutableLiveData<ShoppingList> createdList = new MutableLiveData<>();
 
     @Nullable
     private ListenerRegistration activeRegistration;
@@ -32,16 +32,16 @@ public class ShoppingListsViewModel extends ViewModel {
         return error;
     }
 
-    public LiveData<String> getCreatedListId() {
-        return createdListId;
+    public LiveData<ShoppingList> getCreatedList() {
+        return createdList;
     }
 
     public void consumeError() {
         error.setValue(null);
     }
 
-    public void consumeCreatedListId() {
-        createdListId.setValue(null);
+    public void consumeCreatedList() {
+        createdList.setValue(null);
     }
 
     public void startActive() {
@@ -65,7 +65,8 @@ public class ShoppingListsViewModel extends ViewModel {
         repository.create(list, new ShoppingListRepository.Callback<String>() {
             @Override
             public void onSuccess(@Nullable String result) {
-                createdListId.setValue(result);
+                list.setId(result);
+                createdList.setValue(list);
             }
 
             @Override

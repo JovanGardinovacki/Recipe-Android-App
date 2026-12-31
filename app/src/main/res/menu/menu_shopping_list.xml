@@ -8,6 +8,21 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_archive"
+        android:title="@string/shopping_archive"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_create_from"
+        android:title="@string/shopping_create_from"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_reactivate"
+        android:title="@string/shopping_reactivate"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_delete_list"
         android:title="@string/shopping_delete_list_title"
         app:showAsAction="never" />

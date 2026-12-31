@@ -11,21 +11,28 @@ import com.team10.recipes.data.repository.ShoppingListRepository;
 
 import java.util.List;
 
-// Active shopping lists (the archive is added in 11.2)
+// Active shopping lists and the archive
 public class ShoppingListsViewModel extends ViewModel {
 
     private final ShoppingListRepository repository = new ShoppingListRepository();
 
     private final MutableLiveData<List<ShoppingList>> activeLists = new MutableLiveData<>();
+    private final MutableLiveData<List<ShoppingList>> archivedLists = new MutableLiveData<>();
     private final MutableLiveData<String> error = new MutableLiveData<>();
     // A list that was just created, so the screen can schedule its reminder and open it
     private final MutableLiveData<ShoppingList> createdList = new MutableLiveData<>();
 
     @Nullable
     private ListenerRegistration activeRegistration;
+    @Nullable
+    private ListenerRegistration archivedRegistration;
 
     public LiveData<List<ShoppingList>> getActiveLists() {
         return activeLists;
+    }
+
+    public LiveData<List<ShoppingList>> getArchivedLists() {
+        return archivedLists;
     }
 
     public LiveData<String> getError() {
@@ -61,6 +68,23 @@ public class ShoppingListsViewModel extends ViewModel {
         });
     }
 
+    public void startArchived() {
+        if (archivedRegistration != null) {
+            return;
+        }
+        archivedRegistration = repository.listen(true, new ShoppingListRepository.Callback<List<ShoppingList>>() {
+            @Override
+            public void onSuccess(@Nullable List<ShoppingList> result) {
+                archivedLists.setValue(result);
+            }
+
+            @Override
+            public void onError(String errorCode) {
+                error.setValue(errorCode);
+            }
+        });
+    }
+
     public void create(ShoppingList list) {
         repository.create(list, new ShoppingListRepository.Callback<String>() {
             @Override
@@ -81,6 +105,10 @@ public class ShoppingListsViewModel extends ViewModel {
         if (activeRegistration != null) {
             activeRegistration.remove();
             activeRegistration = null;
+        }
+        if (archivedRegistration != null) {
+            archivedRegistration.remove();
+            archivedRegistration = null;
         }
     }
 }

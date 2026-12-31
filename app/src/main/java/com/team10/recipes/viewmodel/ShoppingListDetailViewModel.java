@@ -24,7 +24,11 @@ public class ShoppingListDetailViewModel extends ViewModel {
     private final MutableLiveData<String> error = new MutableLiveData<>();
     // true when the list was archived because everything was purchased
     private final MutableLiveData<Boolean> finished = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> archivedByUser = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> reactivated = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> deleted = new MutableLiveData<>(false);
+    // Id of a new list made from this (archived) one
+    private final MutableLiveData<String> createdFromId = new MutableLiveData<>();
 
     @Nullable
     private ListenerRegistration registration;
@@ -41,12 +45,32 @@ public class ShoppingListDetailViewModel extends ViewModel {
         return finished;
     }
 
+    public LiveData<Boolean> getArchivedByUser() {
+        return archivedByUser;
+    }
+
+    public LiveData<Boolean> getReactivated() {
+        return reactivated;
+    }
+
     public LiveData<Boolean> getDeleted() {
         return deleted;
     }
 
+    public LiveData<String> getCreatedFromId() {
+        return createdFromId;
+    }
+
     public void consumeError() {
         error.setValue(null);
+    }
+
+    public void consumeReactivated() {
+        reactivated.setValue(false);
+    }
+
+    public void consumeCreatedFromId() {
+        createdFromId.setValue(null);
     }
 
     public void start(String listId) {
@@ -71,7 +95,8 @@ public class ShoppingListDetailViewModel extends ViewModel {
 
     public void togglePurchased(int position) {
         ShoppingList current = list.getValue();
-        if (current == null || position < 0 || position >= current.getItems().size()) {
+        if (current == null || current.isArchived()
+                || position < 0 || position >= current.getItems().size()) {
             return;
         }
         ShoppingItem item = current.getItems().get(position);
@@ -81,7 +106,7 @@ public class ShoppingListDetailViewModel extends ViewModel {
 
     public void markAllPurchased() {
         ShoppingList current = list.getValue();
-        if (current == null) {
+        if (current == null || current.isArchived()) {
             return;
         }
         for (ShoppingItem item : current.getItems()) {
@@ -93,7 +118,7 @@ public class ShoppingListDetailViewModel extends ViewModel {
     // position -1 adds a new item, otherwise the item at that position is replaced
     public void saveItem(int position, ShoppingItem item) {
         ShoppingList current = list.getValue();
-        if (current == null) {
+        if (current == null || current.isArchived()) {
             return;
         }
         List<ShoppingItem> items = new ArrayList<>(current.getItems());
@@ -116,13 +141,70 @@ public class ShoppingListDetailViewModel extends ViewModel {
 
     public void deleteItem(int position) {
         ShoppingList current = list.getValue();
-        if (current == null || position < 0 || position >= current.getItems().size()) {
+        if (current == null || current.isArchived()
+                || position < 0 || position >= current.getItems().size()) {
             return;
         }
         List<ShoppingItem> items = new ArrayList<>(current.getItems());
         items.remove(position);
         current.setItems(items);
         save(current);
+    }
+
+    // Manual archive, also when not everything is purchased
+    public void archive() {
+        ShoppingList current = list.getValue();
+        if (current == null || current.isArchived()) {
+            return;
+        }
+        repository.archive(current, new ShoppingListRepository.Callback<Void>() {
+            @Override
+            public void onSuccess(@Nullable Void result) {
+                archivedByUser.setValue(true);
+            }
+
+            @Override
+            public void onError(String errorCode) {
+                error.postValue(errorCode);
+            }
+        });
+    }
+
+    public void reactivate() {
+        ShoppingList current = list.getValue();
+        if (current == null || !current.isArchived()) {
+            return;
+        }
+        repository.reactivate(current, new ShoppingListRepository.Callback<Void>() {
+            @Override
+            public void onSuccess(@Nullable Void result) {
+                reactivated.setValue(true);
+            }
+
+            @Override
+            public void onError(String errorCode) {
+                error.postValue(errorCode);
+            }
+        });
+        list.setValue(current);
+    }
+
+    public void createFromThis() {
+        ShoppingList current = list.getValue();
+        if (current == null) {
+            return;
+        }
+        repository.createFrom(current, current.getName(), new ShoppingListRepository.Callback<String>() {
+            @Override
+            public void onSuccess(@Nullable String result) {
+                createdFromId.setValue(result);
+            }
+
+            @Override
+            public void onError(String errorCode) {
+                error.postValue(errorCode);
+            }
+        });
     }
 
     public void deleteList() {

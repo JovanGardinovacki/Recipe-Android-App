@@ -29,4 +29,13 @@
     <string name="shopping_delete_item_message">Remove %1$s from the list?</string>
     <string name="shopping_delete_list_title">Delete list</string>
     <string name="shopping_delete_list_message">Delete this shopping list with all its items?</string>
+
+    <string name="shopping_archive_empty">The archive is empty.\nFinished lists show up here.</string>
+    <string name="shopping_archive">Archive</string>
+    <string name="shopping_archive_confirm">Move this list to the archive? Items that are not purchased stay on it.</string>
+    <string name="shopping_archived_message">The list was moved to the archive.</string>
+    <string name="shopping_reactivate">Reactivate</string>
+    <string name="shopping_reactivated_message">The list is active again.</string>
+    <string name="shopping_create_from">Create new list from this</string>
+    <string name="shopping_created_from_message">New list created from the archived one.</string>
 </resources>

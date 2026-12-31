@@ -1,6 +1,7 @@
 package com.team10.recipes.ui.shopping;
 
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -9,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,6 +27,7 @@ import com.team10.recipes.viewmodel.ShoppingListDetailViewModel;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
 
+// One shopping list; an archived list is shown read-only
 public class ShoppingListDetailFragment extends Fragment {
 
     public static final String ARG_LIST_ID = "listId";
@@ -32,6 +35,7 @@ public class ShoppingListDetailFragment extends Fragment {
     private ShoppingListDetailViewModel viewModel;
     private final SimpleDateFormat dateTimeFormat =
             new SimpleDateFormat("dd.MM.yyyy. HH:mm", Locale.getDefault());
+    private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy.", Locale.getDefault());
 
     public ShoppingListDetailFragment() {
         super(R.layout.fragment_shopping_list_detail);
@@ -60,6 +64,15 @@ public class ShoppingListDetailFragment extends Fragment {
             int id = item.getItemId();
             if (id == R.id.action_mark_all) {
                 viewModel.markAllPurchased();
+                return true;
+            } else if (id == R.id.action_archive) {
+                confirmArchive();
+                return true;
+            } else if (id == R.id.action_reactivate) {
+                viewModel.reactivate();
+                return true;
+            } else if (id == R.id.action_create_from) {
+                viewModel.createFromThis();
                 return true;
             } else if (id == R.id.action_delete_list) {
                 confirmDeleteList();
@@ -94,13 +107,18 @@ public class ShoppingListDetailFragment extends Fragment {
             if (list == null) {
                 return;
             }
+            boolean archived = list.isArchived();
             toolbar.setTitle(list.getName());
             tvInfo.setText(info(list));
-            adapter.setItems(list.getItems(), list.isArchived());
+            adapter.setItems(list.getItems(), archived);
             tvEmpty.setVisibility(list.getItems().isEmpty() ? View.VISIBLE : View.GONE);
-            fabAdd.setVisibility(list.isArchived() ? View.GONE : View.VISIBLE);
-            toolbar.getMenu().findItem(R.id.action_mark_all)
-                    .setVisible(!list.isArchived() && !list.isShoppingFinished());
+            fabAdd.setVisibility(archived ? View.GONE : View.VISIBLE);
+
+            Menu menu = toolbar.getMenu();
+            menu.findItem(R.id.action_mark_all).setVisible(!archived && !list.isShoppingFinished());
+            menu.findItem(R.id.action_archive).setVisible(!archived);
+            menu.findItem(R.id.action_reactivate).setVisible(archived);
+            menu.findItem(R.id.action_create_from).setVisible(archived);
         });
 
         viewModel.getFinished().observe(getViewLifecycleOwner(), finished -> {
@@ -108,6 +126,35 @@ public class ShoppingListDetailFragment extends Fragment {
                 Toast.makeText(requireContext(), R.string.shopping_finished_archived, Toast.LENGTH_LONG).show();
                 NavHostFragment.findNavController(this).popBackStack();
             }
+        });
+
+        viewModel.getArchivedByUser().observe(getViewLifecycleOwner(), archived -> {
+            if (Boolean.TRUE.equals(archived)) {
+                Toast.makeText(requireContext(), R.string.shopping_archived_message, Toast.LENGTH_SHORT).show();
+                NavHostFragment.findNavController(this).popBackStack();
+            }
+        });
+
+        viewModel.getReactivated().observe(getViewLifecycleOwner(), reactivated -> {
+            if (Boolean.TRUE.equals(reactivated)) {
+                viewModel.consumeReactivated();
+                Toast.makeText(requireContext(), R.string.shopping_reactivated_message, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        // A new list from the archived one replaces this screen
+        viewModel.getCreatedFromId().observe(getViewLifecycleOwner(), newId -> {
+            if (newId == null) {
+                return;
+            }
+            viewModel.consumeCreatedFromId();
+            Toast.makeText(requireContext(), R.string.shopping_created_from_message, Toast.LENGTH_SHORT).show();
+            Bundle args = new Bundle();
+            args.putString(ARG_LIST_ID, newId);
+            NavOptions options = new NavOptions.Builder()
+                    .setPopUpTo(R.id.shoppingListDetailFragment, true)
+                    .build();
+            NavHostFragment.findNavController(this).navigate(R.id.shoppingListDetailFragment, args, options);
         });
 
         viewModel.getDeleted().observe(getViewLifecycleOwner(), deleted -> {
@@ -133,7 +180,10 @@ public class ShoppingListDetailFragment extends Fragment {
     private String info(ShoppingList list) {
         StringBuilder text = new StringBuilder(getString(R.string.shopping_progress,
                 list.getPurchasedCount(), list.getItems().size()));
-        if (list.getPlannedAt() != null) {
+        if (list.isArchived() && list.getArchivedAt() != null) {
+            text.append(" · ").append(getString(R.string.shopping_archived_on,
+                    dateFormat.format(list.getArchivedAt())));
+        } else if (list.getPlannedAt() != null) {
             text.append(" · ").append(getString(R.string.shopping_planned_for,
                     dateTimeFormat.format(list.getPlannedAt())));
         }
@@ -145,7 +195,7 @@ public class ShoppingListDetailFragment extends Fragment {
 
     private void confirmDeleteItem(int position) {
         ShoppingList list = viewModel.getList().getValue();
-        if (list == null || position < 0 || position >= list.getItems().size()) {
+        if (list == null || list.isArchived() || position < 0 || position >= list.getItems().size()) {
             return;
         }
         ShoppingItem item = list.getItems().get(position);
@@ -154,6 +204,15 @@ public class ShoppingListDetailFragment extends Fragment {
                 .setMessage(getString(R.string.shopping_delete_item_message, item.getIngredientName()))
                 .setNegativeButton(R.string.pantry_cancel, null)
                 .setPositiveButton(R.string.pantry_delete, (dialog, which) -> viewModel.deleteItem(position))
+                .show();
+    }
+
+    private void confirmArchive() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.shopping_archive)
+                .setMessage(R.string.shopping_archive_confirm)
+                .setNegativeButton(R.string.pantry_cancel, null)
+                .setPositiveButton(R.string.shopping_archive, (dialog, which) -> viewModel.archive())
                 .show();
     }
 

@@ -53,6 +53,9 @@ dependencies {
     // Podesavanja (vezbe 6)
     implementation(libs.preference)
 
+    // Pozadinski poslovi - provera roka namirnica, podsetnici
+    implementation(libs.work.runtime)
+
     // Slike
     implementation(libs.glide)
 

@@ -4,4 +4,7 @@
     <string name="channel_reminders_description">Expiring ingredients and planned shopping</string>
     <string name="channel_general">General</string>
     <string name="channel_general_description">Reports, category requests and other updates</string>
+
+    <string name="notification_expiry_title">Ingredient expires soon</string>
+    <string name="notification_expiry_message">%1$s expires on %2$s.</string>
 </resources>

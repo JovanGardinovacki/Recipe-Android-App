@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.team10.recipes.R;
 import com.team10.recipes.data.model.PantryItem;
 import com.team10.recipes.ui.auth.AuthErrors;
@@ -35,11 +36,13 @@ public class PantryFragment extends Fragment {
 
         RecyclerView rvPantry = view.findViewById(R.id.rv_pantry);
         TextView tvEmpty = view.findViewById(R.id.tv_empty);
+        FloatingActionButton fabAdd = view.findViewById(R.id.fab_add);
 
         PantryAdapter adapter = new PantryAdapter(new PantryAdapter.Listener() {
             @Override
             public void onClick(PantryItem item) {
-                // Editing is added in the next step
+                PantryItemDialog.newInstance(item.getId())
+                        .show(getChildFragmentManager(), PantryItemDialog.TAG);
             }
 
             @Override
@@ -49,6 +52,9 @@ public class PantryFragment extends Fragment {
         });
         rvPantry.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvPantry.setAdapter(adapter);
+
+        fabAdd.setOnClickListener(v -> PantryItemDialog.newInstance(null)
+                .show(getChildFragmentManager(), PantryItemDialog.TAG));
 
         viewModel.getItems().observe(getViewLifecycleOwner(), items -> {
             if (items == null) {

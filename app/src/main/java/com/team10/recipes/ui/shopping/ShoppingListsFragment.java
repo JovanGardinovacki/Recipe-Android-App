@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -37,7 +38,7 @@ public class ShoppingListsFragment extends Fragment {
         TextView tvEmpty = view.findViewById(R.id.tv_empty);
         FloatingActionButton fabAdd = view.findViewById(R.id.fab_add);
 
-        ShoppingListAdapter adapter = new ShoppingListAdapter(this::openList);
+        ShoppingListAdapter adapter = new ShoppingListAdapter(list -> openList(list.getId()));
         rvLists.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvLists.setAdapter(adapter);
 
@@ -52,6 +53,14 @@ public class ShoppingListsFragment extends Fragment {
             tvEmpty.setVisibility(lists.isEmpty() ? View.VISIBLE : View.GONE);
         });
 
+        // A new list opens right away, so the user can add items
+        viewModel.getCreatedListId().observe(getViewLifecycleOwner(), id -> {
+            if (id != null) {
+                viewModel.consumeCreatedListId();
+                openList(id);
+            }
+        });
+
         viewModel.getError().observe(getViewLifecycleOwner(), code -> {
             if (code == null) {
                 return;
@@ -64,7 +73,9 @@ public class ShoppingListsFragment extends Fragment {
         viewModel.startActive();
     }
 
-    private void openList(ShoppingList list) {
-        // The list screen is added in the next step
+    private void openList(String listId) {
+        Bundle args = new Bundle();
+        args.putString(ShoppingListDetailFragment.ARG_LIST_ID, listId);
+        NavHostFragment.findNavController(this).navigate(R.id.action_shopping_to_list_detail, args);
     }
 }

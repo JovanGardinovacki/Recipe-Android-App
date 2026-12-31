@@ -12,10 +12,22 @@
         android:name="com.team10.recipes.ui.search.SearchFragment" />
     <fragment
         android:id="@+id/shoppingFragment"
-        android:name="com.team10.recipes.ui.shopping.ShoppingFragment" />
+        android:name="com.team10.recipes.ui.shopping.ShoppingFragment">
+        <action
+            android:id="@+id/action_shopping_to_list_detail"
+            app:destination="@id/shoppingListDetailFragment" />
+    </fragment>
     <fragment
         android:id="@+id/mapFragment"
         android:name="com.team10.recipes.ui.map.MapFragment" />
+
+    <fragment
+        android:id="@+id/shoppingListDetailFragment"
+        android:name="com.team10.recipes.ui.shopping.ShoppingListDetailFragment">
+        <argument
+            android:name="listId"
+            app:argType="string" />
+    </fragment>
 
     <fragment
         android:id="@+id/profileFragment"

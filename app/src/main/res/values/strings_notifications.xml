@@ -7,4 +7,10 @@
 
     <string name="notification_expiry_title">Ingredient expires soon</string>
     <string name="notification_expiry_message">%1$s expires on %2$s.</string>
+
+    <string name="notification_shopping_title">Time for shopping</string>
+    <plurals name="notification_shopping_message">
+        <item quantity="one">%1$s: %2$d item left to buy.</item>
+        <item quantity="other">%1$s: %2$d items left to buy.</item>
+    </plurals>
 </resources>

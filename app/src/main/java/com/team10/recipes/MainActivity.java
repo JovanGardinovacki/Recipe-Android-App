@@ -1,18 +1,30 @@
 package com.team10.recipes;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.team10.recipes.data.repository.AuthRepository;
+import com.team10.recipes.data.seed.IngredientSeeder;
 import com.team10.recipes.ui.auth.AuthActivity;
+import com.team10.recipes.util.NotificationHelper;
 
 public class MainActivity extends AppCompatActivity {
+
+    // Android 13+ asks the user before the app can show notifications
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,5 +44,16 @@ public class MainActivity extends AppCompatActivity {
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
         NavigationUI.setupWithNavController(bottomNav, navController);
+
+        NotificationHelper.createChannels(this);
+        askForNotificationPermission();
+        IngredientSeeder.seedIfEmpty();
+    }
+
+    private void askForNotificationPermission() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 }

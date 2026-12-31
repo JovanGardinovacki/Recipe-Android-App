@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_empty">No active shopping lists.\nTap + to make one.</string>
+    <string name="shopping_progress">%1$d of %2$d purchased</string>
+    <string name="shopping_planned_for">Shopping: %1$s</string>
+    <string name="shopping_created_on">Created %1$s</string>
+    <string name="shopping_archived_on">Archived %1$s</string>
+    <string name="shopping_permanent_badge">PERMANENT</string>
+
+    <string name="shopping_new_list">New shopping list</string>
+    <string name="shopping_create">Create</string>
+    <string name="shopping_name">Name *</string>
+    <string name="shopping_name_required">Enter a name (max %1$d characters)</string>
+    <string name="shopping_planned">Planned shopping</string>
+    <string name="shopping_planned_time">Time of shopping</string>
+    <string name="shopping_planned_helper">Optional, you get a reminder at that time</string>
+    <string name="shopping_planned_in_past">Choose a time in the future</string>
+    <string name="shopping_permanent">Permanent list</string>
+    <string name="shopping_permanent_helper">A permanent list stays active after shopping. Other lists move to the archive when everything is purchased.</string>
+</resources>

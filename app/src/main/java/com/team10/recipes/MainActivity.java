@@ -10,6 +10,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.team10.recipes.data.repository.AuthRepository;
+import com.team10.recipes.data.seed.IngredientSeeder;
 import com.team10.recipes.ui.auth.AuthActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -32,5 +33,7 @@ public class MainActivity extends AppCompatActivity {
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
         NavigationUI.setupWithNavController(bottomNav, navController);
+
+        IngredientSeeder.seedIfEmpty();
     }
 }

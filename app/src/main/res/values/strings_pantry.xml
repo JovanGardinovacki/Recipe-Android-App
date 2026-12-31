@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_pantry">Ingredients</string>
+    <string name="tab_shopping_lists">Lists</string>
+    <string name="tab_archive">Archive</string>
+
+    <string name="pantry_empty">You have no ingredients yet.\nTap + to add what you have at home.</string>
+    <string name="pantry_expires">Expires %1$s</string>
+    <string name="pantry_expires_soon">Expires soon: %1$s</string>
+    <string name="pantry_expired">Expired %1$s</string>
+
+    <string name="pantry_delete_title">Delete ingredient</string>
+    <string name="pantry_delete_message">Remove %1$s from your ingredients?</string>
+    <string name="pantry_delete">Delete</string>
+    <string name="pantry_cancel">Cancel</string>
+</resources>
